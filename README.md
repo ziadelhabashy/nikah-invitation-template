@@ -24,7 +24,7 @@ const CONFIG = {
   PARTNER_1: 'First Name',
   PARTNER_2: 'First Name',
 
-  LEAD: 'بسم الله الرحمن الرحيم',       // Bismillah (or any line you like)
+  LEAD: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',   // Bismillah (or any line you like)
   ANNOUNCE: 'request the honour of your presence at their Nikah',   // or: '... at their Walima'
   DATE: '2027-06-12T18:00',          // year-month-day T hour:minute, local time of the event
   TIMEZONE: '',                       // optional, e.g. 'Africa/Cairo' (used by Add to calendar)
@@ -34,8 +34,9 @@ const CONFIG = {
 
   STORY_TITLE: 'Love and mercy',
   STORY: [
-    '“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you love and mercy.”',
-    'Quran 30:21'
+    'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ',
+    'And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.',
+    'Surah Ar-Rum 30:21 (Sahih International translation)'
   ],                                   // leave empty [] to hide this part
 
   DETAILS_TITLE: 'The details',
@@ -69,7 +70,10 @@ const CONFIG = {
   WHATSAPP_NUMBER: '',                 // your number with country code, digits only, e.g. '201001234567'
   NTFY_TOPIC: '',                      // your ntfy.sh topic to get each reply as a phone notification
 
-  FOOTER_LINE: 'Barakallahu lahuma'
+  FOOTER_DUA: 'بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',   // the wedding dua ('' to hide)
+  FOOTER_DUA_TR: 'Barakallahu laka wa baraka alayka wa jamaa baynakuma fi khayr',
+  FOOTER_DUA_EN: 'May Allah bless you, and shower His blessings upon you, and join you together in goodness.',
+  FOOTER_LINE: 'With love'
 };
 ```
 

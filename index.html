@@ -208,8 +208,14 @@
   .card::before { border-width: 2px; inset: 12px; box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(184, 143, 62, .5); }
   .medal { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); width: 72px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3)); }
   .lead { font-family: "Amiri", serif; font-style: normal; font-size: 1.6rem; color: var(--gold); line-height: 1.6; }
-  .story p:first-child { font-style: italic; font-size: 1.3rem; }
+  .story p:first-child { font-family: "Amiri", serif; font-size: 1.45rem; line-height: 2.1; color: var(--green); unicode-bidi: plaintext; }
+  .story p:nth-child(2) { font-style: italic; font-size: 1.2rem; }
+  .story p:nth-child(3) { color: var(--gold); font-weight: 600; font-size: 1rem; }
   footer { background: var(--green-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E8CD8E' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M0 0 L22 22 M80 0 L58 22 M0 80 L22 58 M80 80 L58 58'/%3E%3C/g%3E%3C/svg%3E"); }
+  .dua-box { max-width: 30em; margin: 1.2rem auto .6rem; display: grid; gap: .25rem; }
+  .f-ar { font-family: "Amiri", serif; font-size: 1.5rem; line-height: 1.9; color: var(--gold-light); }
+  .f-tr { font-style: italic; color: #F3E7C9; }
+  .f-en { color: #F3E7C9; }
 </style>
 </head>
 <body>
@@ -309,6 +315,7 @@
 
 <footer>
   <span class="script" id="footNames"></span>
+  <div class="dua-box" id="duaBox"><p class="f-ar" id="fDua" lang="ar" dir="rtl"></p><p class="f-tr" id="fTr"></p><p class="f-en" id="fEn"></p></div>
   <small id="footLine"></small>
 </footer>
 
@@ -318,7 +325,7 @@
     PARTNER_1: 'First Name',
     PARTNER_2: 'First Name',
 
-    LEAD: 'بسم الله الرحمن الرحيم',       // Bismillah (or any line you like)
+    LEAD: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',   // Bismillah (or any line you like)
     ANNOUNCE: 'request the honour of your presence at their Nikah',   // or: '... at their Walima'
     DATE: '2027-06-12T18:00',          // year-month-day T hour:minute, local time of the event
     TIMEZONE: '',                       // optional, e.g. 'Africa/Cairo' (used by Add to calendar)
@@ -328,8 +335,9 @@
 
     STORY_TITLE: 'Love and mercy',
     STORY: [
-      '“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you love and mercy.”',
-      'Quran 30:21'
+      'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ',
+      'And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.',
+      'Surah Ar-Rum 30:21 (Sahih International translation)'
     ],                                   // leave empty [] to hide this part
 
     DETAILS_TITLE: 'The details',
@@ -363,7 +371,10 @@
     WHATSAPP_NUMBER: '',                 // your number with country code, digits only, e.g. '201001234567'
     NTFY_TOPIC: '',                      // your ntfy.sh topic to get each reply as a phone notification
 
-    FOOTER_LINE: 'Barakallahu lahuma'
+    FOOTER_DUA: 'بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',   // the wedding dua ('' to hide)
+    FOOTER_DUA_TR: 'Barakallahu laka wa baraka alayka wa jamaa baynakuma fi khayr',
+    FOOTER_DUA_EN: 'May Allah bless you, and shower His blessings upon you, and join you together in goodness.',
+    FOOTER_LINE: 'With love'
   };
 
   // ---------- Fills the page from CONFIG (no need to edit below) ----------
@@ -481,6 +492,13 @@
 
     $('footNames').textContent = couple;
     $('footLine').textContent = C.FOOTER_LINE + (valid ? ' · ' + when.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+
+    // wedding dua in the footer
+    if (C.FOOTER_DUA) {
+      $('fDua').textContent = C.FOOTER_DUA;
+      $('fTr').textContent = C.FOOTER_DUA_TR || '';
+      $('fEn').textContent = C.FOOTER_DUA_EN || '';
+    } else $('duaBox').hidden = true;
 
     // petals
     function petals(n) {
