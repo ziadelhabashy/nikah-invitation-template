@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Islamic Nikah Wedding Invitation with RSVP and Map – Free HTML Template</title>
+<meta name="description" content="An elegant Islamic nikah and wedding invitation website with Bismillah, gold geometric patterns, a Quran verse, a countdown, event details, map directions, RSVP and add-to-calendar. Free one-file HTML template.">
+<meta name="keywords" content="nikah invitation, islamic wedding invitation, muslim wedding website, walima invitation, arabic wedding card, bismillah wedding invite, rsvp page, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/nikah-invitation-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Islamic Nikah Wedding Invitation with RSVP and Map – Free HTML Template">
+<meta property="og:description" content="An elegant Islamic nikah and wedding invitation website with Bismillah, gold geometric patterns, a Quran verse, a countdown, event details, map directions, RSVP and add-to-calendar. Free one-file HTML template.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/nikah-invitation-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/nikah-invitation-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #0E4A47;
+    --green-deep: #08302E;
+    --paper: #FBF7EE;
+    --ink: #0E3B39;
+    --ink-soft: #5A706D;
+    --gold: #B88F3E;
+    --gold-light: #E8CD8E;
+    --line: rgba(14, 59, 57, .15);
+    --display: "Great Vibes", cursive;
+    --body: "Cormorant Garamond", Garamond, serif;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--green);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+  }
+  a { color: inherit; }
+  .script { font-family: var(--display); font-weight: 400; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center;
+    padding: 2rem 1rem;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(227, 200, 142, .18), transparent 60%),
+      linear-gradient(180deg, var(--green) 0%, var(--green-deep) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .card {
+    position: relative;
+    width: min(92vw, 460px);
+    background: var(--paper);
+    border-radius: 230px 230px 14px 14px;
+    padding: 5.2rem 1.8rem 2.4rem;
+    text-align: center;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6);
+    animation: rise 1.2s ease both;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 10px;
+    border: 1px solid var(--gold);
+    border-radius: 222px 222px 8px 8px;
+    pointer-events: none;
+  }
+  .leaves { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 82%; pointer-events: none; }
+  .lead { font-size: .95rem; letter-spacing: .02em; color: var(--ink-soft); font-style: italic; }
+  .names {
+    font-size: clamp(3rem, 15vw, 4.4rem);
+    line-height: 1.05;
+    color: var(--green);
+    margin: .6rem 0 .3rem;
+  }
+  .names .amp { display: block; font-size: .55em; color: var(--gold); line-height: 1.2; }
+  .announce { font-size: 1.15rem; margin-bottom: 1.2rem; }
+  .date-row {
+    display: flex; align-items: center; justify-content: center; gap: .9rem;
+    border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+    padding: .55rem 0; margin: 0 auto 1.3rem; max-width: 320px;
+    font-weight: 600; letter-spacing: .04em;
+  }
+  .date-row .big { font-size: 2.4rem; line-height: 1; color: var(--gold); }
+  .date-row .side { font-size: .9rem; line-height: 1.3; }
+  .place-line { font-size: 1.05rem; color: var(--ink-soft); }
+
+  .countdown { display: flex; justify-content: center; gap: .6rem; margin-top: 1.4rem; }
+  .countdown div { min-width: 64px; }
+  .countdown b { display: block; font-size: 1.9rem; font-weight: 500; line-height: 1; color: var(--green); font-variant-numeric: tabular-nums; }
+  .countdown span { font-size: .8rem; color: var(--ink-soft); }
+  .countdown.done { font-size: 1.3rem; color: var(--gold); font-style: italic; }
+
+  .scroll-cue {
+    display: inline-block; margin-top: 1.6rem;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--gold); color: var(--gold);
+    text-decoration: none; font-size: 1.2rem; line-height: 42px;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+
+  /* ---------- Sections ---------- */
+  main { background: var(--paper); }
+  section { padding: 4.5rem 1.25rem; max-width: 760px; margin: 0 auto; text-align: center; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 10vw, 3.4rem); line-height: 1.1; color: var(--green); margin-bottom: .4rem; }
+  .sub { color: var(--ink-soft); font-style: italic; margin-bottom: 2rem; }
+
+  .story p { max-width: 34em; margin: 0 auto 1rem; }
+
+  .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.2rem; }
+  .event {
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 1.8rem 1.2rem; background: #fff;
+  }
+  .event h3 { font-size: 1.5rem; font-weight: 600; color: var(--green); margin-bottom: .3rem; }
+  .event .time { color: var(--gold); font-weight: 600; letter-spacing: .03em; }
+  .event p { font-size: 1.05rem; }
+
+  .timeline { list-style: none; max-width: 420px; margin: 0 auto; text-align: left; }
+  .timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px dashed var(--line); }
+  .timeline b { color: var(--gold); font-weight: 600; }
+
+  .map {
+    position: relative; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--line); aspect-ratio: 4 / 3; max-height: 380px; width: 100%;
+    background: #EAE5D6;
+  }
+  .map svg, .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .map iframe { background: #EAE5D6; }
+  .address { margin: 1.1rem 0 1.3rem; font-size: 1.1rem; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 48px; padding: .7rem 1.6rem;
+    border-radius: 999px; border: 1px solid var(--green);
+    background: var(--green); color: var(--paper);
+    font: 600 1.05rem/1 var(--body); letter-spacing: .03em;
+    text-decoration: none; cursor: pointer;
+    transition: transform .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--green); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .choice input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .btns { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+
+  /* ---------- RSVP ---------- */
+  form { max-width: 460px; margin: 0 auto; text-align: left; display: grid; gap: 1.1rem; }
+  label.f { display: grid; gap: .3rem; font-weight: 600; font-size: 1.05rem; }
+  input[type=text], select, textarea {
+    font: 1.05rem/1.4 var(--body); font-size: 17px;
+    padding: .75rem .9rem; min-height: 48px;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+    width: 100%;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; }
+  .choice span {
+    display: grid; place-items: center; text-align: center; min-height: 56px; padding: .5rem;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer;
+    font-size: 1.05rem; transition: background .2s, color .2s, border-color .2s;
+  }
+  .choice input:checked + span { background: var(--green); color: var(--paper); border-color: var(--green); }
+  fieldset { border: 0; display: grid; gap: .4rem; }
+  legend { font-weight: 600; font-size: 1.05rem; margin-bottom: .3rem; }
+  .deadline { text-align: center; color: var(--ink-soft); font-style: italic; margin-top: -1rem; margin-bottom: 2rem; }
+  .thanks { text-align: center; display: grid; gap: 1rem; justify-items: center; }
+  .thanks[hidden], form[hidden], [hidden] { display: none !important; }
+  .thanks p { font-size: 1.25rem; max-width: 26em; }
+
+  footer {
+    background: var(--green-deep); color: var(--gold-light); text-align: center;
+    padding: 3.5rem 1rem calc(3rem + env(safe-area-inset-bottom, 0));
+  }
+  footer .script { font-size: 2.6rem; line-height: 1.2; display: block; }
+  footer small { display: block; margin-top: .4rem; font-size: .95rem; opacity: .8; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .petal { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 60% 0 60% 0; background: var(--gold-light); opacity: .7; animation: fall linear forwards; pointer-events: none; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes bob { 50% { transform: translateY(6px); } }
+  @keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(540deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Nikah style ---------- */
+  .hero { background: radial-gradient(ellipse at 50% 40%, rgba(232, 205, 142, .16), transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E8CD8E' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M0 0 L22 22 M80 0 L58 22 M0 80 L22 58 M80 80 L58 58'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, var(--green) 0%, var(--green-deep) 100%); }
+  .card { padding-top: 4.4rem; }
+  .card::before { border-width: 2px; inset: 12px; box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(184, 143, 62, .5); }
+  .medal { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); width: 72px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3)); }
+  .lead { font-family: "Amiri", serif; font-style: normal; font-size: 1.6rem; color: var(--gold); line-height: 1.6; }
+  .story p:first-child { font-style: italic; font-size: 1.3rem; }
+  footer { background: var(--green-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E8CD8E' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M0 0 L22 22 M80 0 L58 22 M0 80 L22 58 M80 80 L58 58'/%3E%3C/g%3E%3C/svg%3E"); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="card">
+    <svg class="medal" viewBox="0 0 100 100" aria-hidden="true">
+      <g style="fill:var(--gold)"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g>
+      <circle cx="50" cy="50" r="25" style="fill:var(--paper)"/>
+      <g style="fill:var(--gold)"><rect x="38" y="38" width="24" height="24"/><rect x="38" y="38" width="24" height="24" transform="rotate(45 50 50)"/></g>
+      <circle cx="50" cy="50" r="6" style="fill:var(--paper)"/>
+    </svg>
+    <p class="lead" id="lead" dir="auto"></p>
+    <h1 class="names script" id="names"></h1>
+    <p class="announce" id="announce"></p>
+    <div class="date-row" id="dateRow"></div>
+    <p class="place-line" id="placeLine"></p>
+    <div class="countdown" id="countdown" aria-live="polite"></div>
+    <a class="scroll-cue" href="#details" aria-label="See the details">↓</a>
+  </div>
+</header>
+
+<main>
+  <section class="story reveal" id="storySec">
+    <h2 id="storyTitle"></h2>
+    <div id="story"></div>
+  </section>
+
+  <section class="reveal" id="details">
+    <h2 id="detailsTitle"></h2>
+    <p class="sub" id="detailsSub"></p>
+    <div class="events" id="events"></div>
+    <div class="btns" style="margin-top:1.8rem">
+      <a class="btn ghost" id="calBtn" target="_blank" rel="noopener">Add to calendar</a>
+    </div>
+  </section>
+
+  <section class="reveal" id="scheduleSec">
+    <h2 id="scheduleTitle"></h2>
+    <ul class="timeline" id="timeline"></ul>
+  </section>
+
+  <section class="reveal" id="mapSec">
+    <h2 id="mapTitle"></h2>
+    <div class="map" id="map">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="#EAE5D6"/>
+        <path d="M-10 210 C80 190 140 230 230 200 S360 150 410 170" stroke="#C9D8C2" stroke-width="40" fill="none"/>
+        <g stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round">
+          <path d="M-10 120 L410 90"/><path d="M120 -10 L160 310"/><path d="M290 -10 L250 310"/><path d="M-10 260 L410 240"/>
+        </g>
+        <g stroke="#fff" stroke-width="5" fill="none">
+          <path d="M-10 40 L410 30"/><path d="M40 -10 L70 310"/><path d="M360 -10 L340 310"/><path d="M160 150 L290 140"/>
+        </g>
+        <rect x="175" y="40" width="70" height="40" rx="6" fill="#D8E3CF"/>
+        <rect x="300" y="170" width="40" height="55" rx="6" fill="#D8E3CF"/>
+        <g transform="translate(205 148)">
+          <ellipse cx="0" cy="30" rx="14" ry="5" fill="rgba(0,0,0,.15)"/>
+          <path d="M0 30 C-6 18 -20 6 -20 -8 A20 20 0 0 1 20 -8 C20 6 6 18 0 30Z" style="fill:var(--green)"/>
+          <circle cx="0" cy="-8" r="8" style="fill:var(--gold-light)"/>
+        </g>
+      </svg>
+    </div>
+    <p class="address" id="address"></p>
+    <div class="btns"><a class="btn" id="dirBtn" target="_blank" rel="noopener">Get directions</a></div>
+  </section>
+
+  <section class="reveal" id="rsvp">
+    <h2>RSVP</h2>
+    <p class="deadline" id="deadline"></p>
+    <form id="rsvpForm" novalidate>
+      <label class="f">Your name
+        <input type="text" id="guestName" name="guestName" autocomplete="name" required>
+      </label>
+      <fieldset>
+        <legend>Will you join us?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attend" id="attendYes" value="yes" checked><span id="yesLabel"></span></label>
+          <label class="choice"><input type="radio" name="attend" id="attendNo" value="no"><span id="noLabel"></span></label>
+        </div>
+      </fieldset>
+      <label class="f" id="guestsWrap">Number of guests (including you)
+        <select id="guests" name="guests"></select>
+      </label>
+      <label class="f">A note for us (optional)
+        <textarea id="note" name="note"></textarea>
+      </label>
+      <button class="btn" type="submit">Send my reply</button>
+    </form>
+    <div class="thanks" id="thanks" hidden>
+      <p id="thanksText"></p>
+      <a class="btn" id="waBtn" target="_blank" rel="noopener" hidden>Send it on WhatsApp</a>
+      <button class="btn ghost" type="button" id="againBtn">Change my reply</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="script" id="footNames"></span>
+  <small id="footLine"></small>
+</footer>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    PARTNER_1: 'First Name',
+    PARTNER_2: 'First Name',
+
+    LEAD: 'بسم الله الرحمن الرحيم',       // Bismillah (or any line you like)
+    ANNOUNCE: 'request the honour of your presence at their Nikah',   // or: '... at their Walima'
+    DATE: '2027-06-12T18:00',          // year-month-day T hour:minute, local time of the event
+    TIMEZONE: '',                       // optional, e.g. 'Africa/Cairo' (used by Add to calendar)
+    DURATION_HOURS: 5,                  // how long the event lasts (for the calendar)
+    CITY_LINE: '[Venue name] · [City]',
+    COUNTDOWN_DONE: 'Today is the day',
+
+    STORY_TITLE: 'Love and mercy',
+    STORY: [
+      '“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you love and mercy.”',
+      'Quran 30:21'
+    ],                                   // leave empty [] to hide this part
+
+    DETAILS_TITLE: 'The details',
+    DETAILS_SUB: '[Dress code, e.g. Formal attire]',
+    EVENTS: [
+      { title: 'Ceremony',  time: '6:00 PM', place: '[Ceremony place]',  note: '[Short note]' },
+      { title: 'Reception', time: '8:00 PM', place: '[Reception place]', note: '[Short note]' }
+    ],
+
+    SCHEDULE_TITLE: 'The evening',
+    SCHEDULE: [
+      ['6:00 PM', '[Guests arrive]'],
+      ['6:30 PM', '[Ceremony]'],
+      ['8:00 PM', '[Dinner]'],
+      ['9:30 PM', '[Dancing]']
+    ],                                   // leave empty [] to hide this part
+
+    MAP_TITLE: 'Finding us',
+    ADDRESS: '[Full address of the venue]',
+    MAP_QUERY: 'Cairo Tower, Cairo',     // what to search on the map (venue name + city works best)
+    SHOW_LIVE_MAP: true,                 // show a real map when the page is online (else a drawn map)
+
+    RSVP_DEADLINE: 'Kindly reply by [date]',
+    YES_TEXT: 'Joyfully accepts',
+    NO_TEXT: 'Regretfully declines',
+    MAX_GUESTS: 4,
+    THANKS_YES: 'Thank you, {{NAME}}! We can\'t wait to celebrate with you.',
+    THANKS_NO: 'Thank you for letting us know, {{NAME}}. You will be missed.',
+
+    // Where replies go (all optional; you can use one, both or neither):
+    WHATSAPP_NUMBER: '',                 // your number with country code, digits only, e.g. '201001234567'
+    NTFY_TOPIC: '',                      // your ntfy.sh topic to get each reply as a phone notification
+
+    FOOTER_LINE: 'Barakallahu lahuma'
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  {
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const C = CONFIG;
+    const couple = C.PARTNER_1 + ' & ' + C.PARTNER_2;
+
+    document.title = couple + ' · ' + (C.ANNOUNCE.includes('engag') ? 'Engagement' : 'Wedding');
+    $('lead').textContent = C.LEAD;
+    $('names').innerHTML = esc(C.PARTNER_1) + '<span class="amp">&amp;</span>' + esc(C.PARTNER_2);
+    $('announce').textContent = C.ANNOUNCE;
+    $('placeLine').textContent = C.CITY_LINE;
+
+    // date
+    const when = new Date(C.DATE);
+    const valid = !isNaN(when);
+    if (valid) {
+      const wd = when.toLocaleDateString('en-US', { weekday: 'long' });
+      const mo = when.toLocaleDateString('en-US', { month: 'long' });
+      const tm = when.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      $('dateRow').innerHTML = '<span class="side">' + esc(wd) + '<br>' + esc(tm) + '</span><span class="big">' +
+        when.getDate() + '</span><span class="side">' + esc(mo) + '<br>' + when.getFullYear() + '</span>';
+    } else {
+      $('dateRow').textContent = C.DATE;
+    }
+
+    // countdown
+    const cd = $('countdown');
+    const tick = () => {
+      if (!valid) { cd.hidden = true; return; }
+      let ms = when - Date.now();
+      if (ms <= 0) { cd.className = 'countdown done'; cd.textContent = C.COUNTDOWN_DONE; return; }
+      const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+      cd.innerHTML = [[d, 'days'], [h, 'hours'], [m, 'minutes'], [s, 'seconds']]
+        .map(([n, l]) => '<div><b>' + String(n).padStart(2, '0') + '</b><span>' + l + '</span></div>').join('');
+    };
+    tick(); setInterval(tick, 1000);
+
+    // story
+    if (C.STORY && C.STORY.length) {
+      $('storyTitle').textContent = C.STORY_TITLE;
+      $('story').innerHTML = C.STORY.map(p => '<p>' + esc(p) + '</p>').join('');
+    } else $('storySec').hidden = true;
+
+    // events
+    $('detailsTitle').textContent = C.DETAILS_TITLE;
+    $('detailsSub').textContent = C.DETAILS_SUB;
+    $('events').innerHTML = (C.EVENTS || []).map(e =>
+      '<div class="event"><h3>' + esc(e.title) + '</h3><p class="time">' + esc(e.time) + '</p><p>' + esc(e.place) + '</p>' +
+      (e.note ? '<p style="color:var(--ink-soft);font-style:italic">' + esc(e.note) + '</p>' : '') + '</div>').join('');
+
+    // calendar link
+    if (valid) {
+      const pad = n => String(n).padStart(2, '0');
+      const fmt = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+      const end = new Date(when.getTime() + (C.DURATION_HOURS || 4) * 36e5);
+      const q = new URLSearchParams({ action: 'TEMPLATE', text: couple + ' – ' + (C.ANNOUNCE.includes('engag') ? 'Engagement' : 'Wedding'),
+        dates: fmt(when) + '/' + fmt(end), details: C.ANNOUNCE, location: C.ADDRESS });
+      if (C.TIMEZONE) q.set('ctz', C.TIMEZONE);
+      $('calBtn').href = 'https://calendar.google.com/calendar/render?' + q.toString();
+    } else $('calBtn').hidden = true;
+
+    // schedule
+    if (C.SCHEDULE && C.SCHEDULE.length) {
+      $('scheduleTitle').textContent = C.SCHEDULE_TITLE;
+      $('timeline').innerHTML = C.SCHEDULE.map(([t, w]) => '<li><b>' + esc(t) + '</b><span>' + esc(w) + '</span></li>').join('');
+    } else $('scheduleSec').hidden = true;
+
+    // map
+    $('mapTitle').textContent = C.MAP_TITLE;
+    $('address').textContent = C.ADDRESS;
+    $('dirBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.MAP_QUERY || C.ADDRESS);
+    if (C.SHOW_LIVE_MAP && C.MAP_QUERY) {
+      const fr = document.createElement('iframe');
+      fr.title = 'Map'; fr.loading = 'lazy'; fr.referrerPolicy = 'no-referrer-when-downgrade';
+      fr.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(C.MAP_QUERY) + '&z=15&output=embed';
+      $('map').appendChild(fr);
+      // if the page is shown somewhere that blocks outside maps, keep the drawn map
+      document.addEventListener('securitypolicyviolation', e => { if (/frame/.test(e.violatedDirective) && fr.isConnected) fr.remove(); });
+    }
+
+    // rsvp
+    $('deadline').textContent = C.RSVP_DEADLINE;
+    $('yesLabel').textContent = C.YES_TEXT;
+    $('noLabel').textContent = C.NO_TEXT;
+    for (let i = 1; i <= (C.MAX_GUESTS || 1); i++) $('guests').insertAdjacentHTML('beforeend', '<option>' + i + '</option>');
+    const syncGuests = () => { $('guestsWrap').hidden = !$('attendYes').checked; };
+    $('attendYes').addEventListener('change', syncGuests);
+    $('attendNo').addEventListener('change', syncGuests);
+
+    $('rsvpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('guestName').value.trim();
+      if (!name) { $('guestName').focus(); $('guestName').placeholder = 'Please write your name'; return; }
+      const yes = $('attendYes').checked;
+      const guests = $('guests').value;
+      const note = $('note').value.trim();
+      const msg = 'RSVP for ' + couple + '\n' + name + ': ' + (yes ? C.YES_TEXT + ' (' + guests + (guests === '1' ? ' guest' : ' guests') + ')' : C.NO_TEXT) +
+        (note ? '\nNote: ' + note : '');
+
+      if (C.NTFY_TOPIC) fetch('https://ntfy.sh/' + encodeURIComponent(C.NTFY_TOPIC), { method: 'POST', body: msg, keepalive: true }).catch(() => {});
+      if (C.WHATSAPP_NUMBER) {
+        $('waBtn').href = 'https://wa.me/' + String(C.WHATSAPP_NUMBER).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
+        $('waBtn').hidden = false;
+      }
+      $('thanksText').textContent = (yes ? C.THANKS_YES : C.THANKS_NO).replace(/\{\{NAME\}\}/g, name.split(' ')[0]);
+      $('rsvpForm').hidden = true;
+      $('thanks').hidden = false;
+      if (yes) petals(40);
+    });
+    $('againBtn').addEventListener('click', () => { $('thanks').hidden = true; $('rsvpForm').hidden = false; $('waBtn').hidden = true; });
+
+    $('footNames').textContent = couple;
+    $('footLine').textContent = C.FOOTER_LINE + (valid ? ' · ' + when.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+
+    // petals
+    function petals(n) {
+      if (reduced) return;
+      for (let i = 0; i < n; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.position = 'fixed';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+        p.style.animationDuration = (4 + Math.random() * 4) + 's';
+        p.style.animationDelay = Math.random() * 2 + 's';
+        p.style.background = Math.random() < .5 ? '#E8CD8E' : '#ffffff';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 11000);
+      }
+    }
+    petals(18);
+
+    // reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>
